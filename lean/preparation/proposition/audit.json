@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The plane is two-dimensional for any field characteristic. Bilinearity applies to zero vectors, and the nonzero conditions concern the maps as a whole.",
+      "clause": "bilinear-plane",
+      "conclusion": "Every pair of products on a two-dimensional space over F can be compared with the printed tables in the coordinates used by the target.",
+      "definitions": "Plane is the product F × F. A curried linear map into a linear map space represents a map linear in each of its two arguments.",
+      "dependencies": "The correspondence uses the basis theorem for two-dimensional vector spaces and Mathlib linear maps on the product module.",
+      "hypotheses": "A basis exists for every two-dimensional vector space over a field. Transport through its coordinate isomorphism preserves each bilinear product.",
+      "nonvacuity": "The standard coordinate vectors form a two-element basis, including when F is the prime field of characteristic 2 or 3.",
+      "quantifiers": "After a field is chosen, the coverage clause ranges over every ordered pair of bilinear maps on that field’s plane.",
+      "scope_and_credit": "The underlying vector space and the two bilinear products come from the survey’s Definition 2.7, which cites Loday.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distributivity rewrites hold in characteristics 2 and 3 and apply to all triples, including triples involving a zero or repeated input.",
+      "clause": "dendriform-identities",
+      "conclusion": "The target conjunction is equivalent to equation (3) by those two linearity rewrites, with the mixed identity unchanged as an equality.",
+      "definitions": "The first component p.1 represents ≺ and the second component p.2 represents ≻ in each of the three formulas.",
+      "dependencies": "The reduction uses linearity of the curried maps and coordinatewise addition in F². It needs neither division nor an assumption of associativity.",
+      "hypotheses": "The maps are bilinear. Linearity in the second argument distributes the sum on the right of the first identity. Linearity in the first argument distributes the sum on the left of the third identity.",
+      "nonvacuity": "The identities constrain the multiplication tables even on basis triples. The fixed disproof records failure of the first equality at one such triple in characteristic 3.",
+      "quantifiers": "For all triples x, y, z in the same F-plane, the target requires a conjunction of the three identities.",
+      "scope_and_credit": "Rikhsiboev’s Definition 2.7 and equation (3) on printed page 3 give the three ordered identities used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both preservation equations use the same map. Its inverse gives the reverse direction, so choosing the arrow from the algebra to the table representative preserves the equivalence relation.",
+      "clause": "two-product-isomorphism",
+      "conclusion": "The existence of this linear equivalence expresses that the two multiplication pairs belong to the same isomorphism class.",
+      "definitions": "A term of type F² ≃ₗ[F] F² is an invertible F-linear map. The first equation preserves ≺ and the second preserves ≻.",
+      "dependencies": "The target uses Mathlib’s linear equivalence type and two explicit equations on the operations instead of inferring preservation from the sum product.",
+      "hypotheses": "The pair being classified and the listed pair are both on the same F-plane and use the same ordering of their two products.",
+      "nonvacuity": "The identity equivalence preserves both products of any pair, and the existence of a preserving equivalence between different pairs remains a substantive condition.",
+      "quantifiers": "There exists one linear equivalence f that satisfies both preservation equations for every pair of input vectors.",
+      "scope_and_credit": "The ordered two-product notion of isomorphism is the one used to interpret the tables of Rakhimov and Bekbaev and the survey’s classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A column of two zeros yields the zero vector for that one basis pair. A product is identically zero exactly when all four columns of its matrix vanish.",
+      "clause": "matrix-coefficients-to-products",
+      "conclusion": "Evaluating at a basis pair selects the corresponding column. Bilinearity then uniquely recovers the two displayed products on all vectors.",
+      "definitions": "evalRow contracts a row against x₁y₁, x₁y₂, x₂y₁ and x₂y₂. fromRows supplies the two output coordinates, and operations uses the first two rows for ≺ and the last two for ≻.",
+      "dependencies": "LinearMap.mk₂ implements the bilinear extension and the ring arguments prove additivity and homogeneity in each variable.",
+      "hypotheses": "A field and the standard basis give the four ordered pairs of basis vectors. Each coordinate coefficient belongs to that same field.",
+      "nonvacuity": "The matrix-to-map correspondence distinguishes individual entries because evaluating at each basis pair recovers its two coefficients.",
+      "quantifiers": "The decoder gives each coordinate for every x and y in the fixed F-plane and for every choice of the displayed coefficient rows.",
+      "scope_and_credit": "The coefficient convention comes from the archived transcription of Rakhimov and Bekbaev’s matrices A and B for the two ordered products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter one is available for each nonzero guard even over the prime field. Both permitted cases of D10 are retained, and equal displayed rows retain their distinct source labels.",
+      "clause": "characteristic-two-table",
+      "conclusion": "Applying operations to tableTwo reconstructs the ordered bilinear pair assigned to the selected label and allowed parameter.",
+      "definitions": "Each entry is four rows in order A₁, A₂, B₁, B₂. The columns multiply the coordinate monomials in order 11, 12, 21 and 22.",
+      "dependencies": "The archive locates [72], Theorem 3.3, pages 916–917. All label guards and coefficients were compared with the fixed TrureTuring transcription, and evalRow supplies the printed column order.",
+      "hypotheses": "The table is used in the branch for characteristic 2. D1 and D2 carry nonzero guards, D10 carries an equality to zero or one, and the other labels carry no parameter.",
+      "nonvacuity": "The label type is inhabited by each unparameterized constructor, and its nonzero parameter families are inhabited by taking one.",
+      "quantifiers": "All 15 labels are included. D1 ranges over every nonzero δ₁, D2 over every nonzero γ₄, and D10 over both allowed values of δ₄ in F.",
+      "scope_and_credit": "The table is attributed to Rakhimov and Bekbaev. The comparison uses the printed-list transcription recorded in the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D1 at zero is excluded. Both D5 at zero and D5 at one are present, and the printed scalar 2 is interpreted as a nonzero element in characteristic 3.",
+      "clause": "characteristic-three-table",
+      "conclusion": "Applying operations to tableThree gives the bilinear pair at the chosen label, with all printed coefficients interpreted in F.",
+      "definitions": "Each tuple contains the two rows of A for ≺ followed by the two rows of B for ≻, with columns 11, 12, 21 and 22.",
+      "dependencies": "The archive locates [72], Theorem 3.4, pages 917–918. All label guards and coefficients were compared with the fixed TrureTuring transcription, and evalRow supplies the printed column order.",
+      "hypotheses": "The table is used in the characteristic-3 branch. The two parameter guards are δ₁ ≠ 0 and δ₄ = 0 or δ₄ = 1.",
+      "nonvacuity": "Unparameterized constructors supply labels over every field, while D5 at one is an allowed specialization available over every field of characteristic 3.",
+      "quantifiers": "All 15 labels are included. D1 ranges over every nonzero δ₁ and D5 over both allowed values of δ₄ in F.",
+      "scope_and_credit": "Rakhimov and Bekbaev published the table. The invalidity result at D5 with parameter one is credited to the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A permitted parameter at which an identity fails refutes validity. An instance with either product identically zero would also fail this check.",
+      "clause": "entry-validity",
+      "conclusion": "Every printed entry in the list must satisfy the three dendriform identities, and neither of its two products may be the zero bilinear map.",
+      "definitions": "The three conditions in the first conjunct are IsDendriform q, q.1 ≠ 0 and q.2 ≠ 0 for the pair q decoded from the label.",
+      "dependencies": "This clause uses the table decoding and the dendriform predicate. Projecting the identity condition from its first conjunct gives the exact upstream SoundThree obligation after transport of labels.",
+      "hypotheses": "Each label already includes any required parameter restriction. Its table entry is interpreted as two bilinear maps over the field in the encompassing branch.",
+      "nonvacuity": "The quantifier has actual instances in both tables. In characteristic 3 the fixed result exhibits a failure at the allowed label D5 with parameter one.",
+      "quantifiers": "For the fixed field, validity is required of every allowed label, including every permitted parameter value of each parameterized label.",
+      "scope_and_credit": "Problem 7.3 asks for checks motivated by the invalid displayed entries in Remark 5.2. The source of the characteristic-3 obstruction is the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs in which one product vanishes are excluded by the displayed scope. The existential allows multiple labels for a class and expresses coverage irrespective of uniqueness.",
+      "clause": "coverage-of-isomorphism-classes",
+      "conclusion": "Every eligible dendriform algebra over that field has at least one representative from the given printed table up to two-product isomorphism.",
+      "definitions": "The existential label encodes its allowed parameter. Isomorphic applied to p and the decoded label is the required relation.",
+      "dependencies": "The second conjunct provides the exact upstream CompleteTwo obligation over the same field after carrying the selected label and its allowed parameters to the fixed transcription.",
+      "hypotheses": "Both products are nonzero on the fixed field’s two-dimensional plane. There is no condition that the field be algebraically closed or have a prescribed size.",
+      "nonvacuity": "At the first label with parameter one the two products send e₁,e₁ to e₂ and vanish on the other basis pairs. This supplies an eligible pair since iterated products all vanish.",
+      "quantifiers": "For each pair p of bilinear products, the clause assumes the identities and both nonzero conditions, then asks for a label that may depend on p.",
+      "scope_and_credit": "The missing-class check is motivated by the survey’s Remark 5.2. The characteristic-2 obstruction is supplied by the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two fields need not be compared or identified. The existence claim makes the negative answer cover the prime fields as well as all other fields in the stated carrier universe.",
+      "clause": "field-existence-and-either-table",
+      "conclusion": "The frozen proposition asks for at least one successful table–field pair. Its negation excludes every candidate field in each of the two branches.",
+      "definitions": "Classifies combines validity of all eligible labels with coverage of all eligible algebras. The disjunction asks whether either table passes both tests on some field.",
+      "dependencies": "The fixed claim weakens the first branch to coverage and the second to dendriform validity. Refuting that disjunction by result suffices to refute the frozen disjunction.",
+      "hypotheses": "The first branch assumes characteristic 2 and uses Theorem 3.3. The second assumes characteristic 3 and uses Theorem 3.4. Each carrier lies in Lean Type 0.",
+      "nonvacuity": "Both field characteristics have models and both branches have entries, so neither characteristic assumption nor indexing induces vacuous classification.",
+      "quantifiers": "Each disjunct existentially binds its own carrier and field structure before asserting its characteristic and the corresponding Classifies condition.",
+      "scope_and_credit": "Rikhsiboev posed the check in Problem 7.3. The frozen wording states the two necessary checks on the published tables. Corrected classifications and isomorphisms among allowed labels remain outside its scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e67516065b76edbac903f5a0df96deb39dfec518af782a3314c9efb2d44b416c",
+  "repository": "lean4human/L4H-20261209-134455-3ACF-RikhsiboevProblem73DendriformClassification",
+  "reviewer_operation": "site-review-g0z92eZjZbRwrJf0kk5GZ4fYSrIC7mNinCYn3QPbpPY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the yes-or-no validity and coverage part of Rikhsiboev Problem 7.3 in arXiv:2611.19249v2, printed page 10. Definition 2.7 and equation (3) supply the defining identities. Remark 5.2 and the archived reading of [72], Theorems 3.3 and 3.4, identify the scope and the two characteristic-specific lists. The clauses account for each characteristic and its independently bound field, the two nonzero bilinear products, the three identities, the ordered two-product isomorphism, all label families and admissible parameters, entry validity, and coverage up to isomorphism. The target makes the existence question explicit. Detecting duplications, classifying parameter identifications, and constructing corrected lists are separate aspects of a broader classification audit.",
+  "source_digest": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3",
+  "target_id": "proposition"
+}

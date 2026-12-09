@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two products \\(\\prec\\) and \\(\\succ\\) are \\(F\\)-bilinear on \\(F^2\\).",
+      "id": "bilinear-plane",
+      "lean_fragment": "abbrev DendriformTables.Plane (K : Type u) := K × K\nabbrev DendriformTables.Bilinear (K : Type u) [Field K] := DendriformTables.Plane K →ₗ[K] DendriformTables.Plane K →ₗ[K] DendriformTables.Plane K\nabbrev DendriformTables.Operations (K : Type u) [Field K] := DendriformTables.Bilinear K × DendriformTables.Bilinear K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every \\(x,y,z\\in F^2\\) the dendriform identities are\n\\[\n\\begin{aligned}\n(x\\prec y)\\prec z &= x\\prec(y\\prec z+y\\succ z),\\\\\n(x\\succ y)\\prec z &= x\\succ(y\\prec z),\\\\\n(x\\prec y+x\\succ y)\\succ z &= x\\succ(y\\succ z).\n\\end{aligned}\n\\]",
+      "id": "dendriform-identities",
+      "lean_fragment": "def DendriformTables.IsDendriform (p : DendriformTables.Operations K) : Prop :=\n  ∀ x y z : DendriformTables.Plane K,\n    p.1 (p.1 x y) z = p.1 x (p.1 y z) + p.1 x (p.2 y z) ∧\n    p.1 (p.2 x y) z = p.2 x (p.1 y z) ∧\n    p.2 (p.1 x y) z + p.2 (p.2 x y) z = p.2 x (p.2 y z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An isomorphism is an invertible \\(F\\)-linear map preserving each product.",
+      "id": "two-product-isomorphism",
+      "lean_fragment": "def DendriformTables.Isomorphic (p q : DendriformTables.Operations K) : Prop :=\n  ∃ f : DendriformTables.Plane K ≃ₗ[K] DendriformTables.Plane K,\n    (∀ x y : DendriformTables.Plane K, f (p.1 x y) = q.1 (f x) (f y)) ∧\n    (∀ x y : DendriformTables.Plane K, f (p.2 x y) = q.2 (f x) (f y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two matrices in each printed entry encode \\(\\prec\\) and \\(\\succ\\), with columns ordered \\(11,12,21,22\\) in the standard basis of \\(F^2\\). All table parameters lie in \\(F\\) and obey the restrictions printed in the corresponding theorem.",
+      "id": "matrix-coefficients-to-products",
+      "lean_fragment": "def DendriformTables.evalRow (row : DendriformTables.Coefficients K) (x y : DendriformTables.Plane K) : K :=\n  row.1 * (x.1 * y.1) + row.2.1 * (x.1 * y.2) +\n    row.2.2.1 * (x.2 * y.1) + row.2.2.2 * (x.2 * y.2)\n\ndef DendriformTables.fromRows (first second : DendriformTables.Coefficients K) : DendriformTables.Bilinear K :=\n  LinearMap.mk₂ K (fun x y => (DendriformTables.evalRow first x y, DendriformTables.evalRow second x y))\n    (by\n      intro x y z\n      apply Prod.ext\n      · change DendriformTables.evalRow first (x.1 + y.1, x.2 + y.2) z = DendriformTables.evalRow first x z + DendriformTables.evalRow first y z\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second (x.1 + y.1, x.2 + y.2) z = DendriformTables.evalRow second x z + DendriformTables.evalRow second y z\n        dsimp [DendriformTables.evalRow]\n        ring)\n    (by\n      intro c x y\n      apply Prod.ext\n      · change DendriformTables.evalRow first (c * x.1, c * x.2) y = c * DendriformTables.evalRow first x y\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second (c * x.1, c * x.2) y = c * DendriformTables.evalRow second x y\n        dsimp [DendriformTables.evalRow]\n        ring)\n    (by\n      intro x y z\n      apply Prod.ext\n      · change DendriformTables.evalRow first x (y.1 + z.1, y.2 + z.2) = DendriformTables.evalRow first x y + DendriformTables.evalRow first x z\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second x (y.1 + z.1, y.2 + z.2) = DendriformTables.evalRow second x y + DendriformTables.evalRow second x z\n        dsimp [DendriformTables.evalRow]\n        ring)\n    (by\n      intro c x y\n      apply Prod.ext\n      · change DendriformTables.evalRow first x (c * y.1, c * y.2) = c * DendriformTables.evalRow first x y\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second x (c * y.1, c * y.2) = c * DendriformTables.evalRow second x y\n        dsimp [DendriformTables.evalRow]\n        ring)\n\ndef DendriformTables.operations (table : DendriformTables.Table K) : DendriformTables.Operations K :=\n  (DendriformTables.fromRows table.1 table.2.1, DendriformTables.fromRows table.2.2.1 table.2.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two matrices in each printed entry encode \\(\\prec\\) and \\(\\succ\\), with columns ordered \\(11,12,21,22\\) in the standard basis of \\(F^2\\). All table parameters lie in \\(F\\) and obey the restrictions printed in the corresponding theorem.",
+      "id": "characteristic-two-table",
+      "lean_fragment": "inductive DendriformTables.LabelTwo (K : Type u) [Field K] where\n  | d1 (δ : K) (h : δ ≠ 0)\n  | d2 (γ : K) (h : γ ≠ 0)\n  | d3 | d4 | d5 | d6 | d7 | d8 | d9\n  | d10 (δ : K) (h : δ = 0 ∨ δ = 1)\n  | d11 | d12 | d13 | d14 | d15\n\n-- Rows of A followed by rows of B, in journal order, pp. 916–917.\ndef DendriformTables.tableTwo : DendriformTables.LabelTwo K → DendriformTables.Table K\n  | .d1 δ _ => ((0, 0, 0, 0), (1, 0, 0, 0), (0, 0, 0, 0), (δ, 0, 0, 0))\n  | .d2 γ _ => ((0, 0, 0, 1), (0, 0, 0, 0), (0, 0, 0, γ), (0, 0, 0, 0))\n  | .d3 => ((0, 0, 0, 0), (0, 1, 0, 0), (1, 0, 0, 0), (0, 1, 0, 0))\n  | .d4 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 0, 1, 0))\n  | .d5 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d6 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 1, 1, 0))\n  | .d7 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 0, 1, 0))\n  | .d8 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d9 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 0, 1, 1))\n  | .d10 δ _ => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, δ))\n  | .d11 => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 0, 0, 0))\n  | .d12 => ((0, 0, 0, 0), (0, 1, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0))\n  | .d13 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 1))\n  | .d14 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d15 => ((0, 0, 1, 0), (0, 0, 1, 0), (1, 0, 1, 0), (0, 1, 0, 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two matrices in each printed entry encode \\(\\prec\\) and \\(\\succ\\), with columns ordered \\(11,12,21,22\\) in the standard basis of \\(F^2\\). All table parameters lie in \\(F\\) and obey the restrictions printed in the corresponding theorem.",
+      "id": "characteristic-three-table",
+      "lean_fragment": "inductive DendriformTables.LabelThree (K : Type u) [Field K] where\n  | d1 (δ : K) (h : δ ≠ 0)\n  | d2 | d3 | d4\n  | d5 (δ : K) (h : δ = 0 ∨ δ = 1)\n  | d6 | d7 | d8 | d9 | d10 | d11 | d12 | d13 | d14 | d15\n\n-- Rows of A followed by rows of B, in journal order, pp. 917–918.\ndef DendriformTables.tableThree : DendriformTables.LabelThree K → DendriformTables.Table K\n  | .d1 δ _ => ((0, 0, 0, 0), (1, 0, 0, 0), (0, 0, 0, 0), (δ, 0, 0, 0))\n  | .d2 => ((0, 0, 0, 0), (0, 1, 0, 0), (2, 0, 0, 0), (0, 2, 0, 0))\n  | .d3 => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 1))\n  | .d4 => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 0, 0, 0))\n  | .d5 δ _ => ((0, 0, 0, 0), (0, 2, 1, 0), (1, 0, 0, 0), (0, 1, 0, δ))\n  | .d6 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 1))\n  | .d7 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d8 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 0, 1, 0))\n  | .d9 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 2, 0, 1))\n  | .d10 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 2, 1, 0))\n  | .d11 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 0, 1, 1))\n  | .d12 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (1, 0, 1, 0))\n  | .d13 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (1, 2, 0, 0))\n  | .d14 => ((0, 0, 1, 0), (0, 0, 1, 0), (1, 0, 2, 0), (0, 1, 0, 2))\n  | .d15 => ((2, 0, 1, 1), (1, 1, 2, 0), (2, 2, 1, 1), (2, 2, 1, 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Over a field \\(F\\) of the indicated characteristic, a listed pair is valid if both products are nonzero and satisfy the dendriform identities.",
+      "id": "entry-validity",
+      "lean_fragment": "  (∀ i : Label,\n    let q := DendriformTables.operations (table i)\n    DendriformTables.IsDendriform q ∧ q.1 ≠ 0 ∧ q.2 ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A list is exhaustive if every two-dimensional dendriform algebra over \\(F\\) with both products nonzero is isomorphic to a listed pair at an allowed parameter value.",
+      "id": "coverage-of-isomorphism-classes",
+      "lean_fragment": "  (∀ p : DendriformTables.Operations K, DendriformTables.IsDendriform p → p.1 ≠ 0 → p.2 ≠ 0 →\n    ∃ i : Label, DendriformTables.Isomorphic p (DendriformTables.operations (table i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does either printed list give valid and exhaustive representatives over even one field of its indicated characteristic?",
+      "id": "field-existence-and-either-table",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ (F : Type) (field : Field F), letI := field; CharP F 2 ∧\n    DendriformTables.Classifies (DendriformTables.tableTwo (K := F))) ∨\n  (∃ (F : Type) (field : Field F), letI := field; CharP F 3 ∧\n    DendriformTables.Classifies (DendriformTables.tableThree (K := F)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2bd8187e522027a4f50dab90da172957a3309274",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition tests universal entry validity and coverage up to isomorphism over a candidate field of either indicated characteristic. The fixed TrureTuring result excludes coverage in characteristic 2 and entry validity in characteristic 3, deciding this proposition in the negative.",
+      "credit": "Ikrom M. Rikhsiboev posed Problem 7.3 in his 2026 survey. I. S. Rakhimov and U. Bekbaev published the two tables in 2025. The cited TrureTuring contributors supplied the formal disproof of the two necessary conditions.",
+      "motivation": "Remark 5.2 documents missing classes, incorrect displayed products, duplicate classes and invalid entries in the literature on the complex case. Problem 7.3 asks for the corresponding checks on the published characteristic-2 and characteristic-3 lists.",
+      "statement": "Rikhsiboev asks for a check of the printed lists of two-dimensional dendriform algebras in Rakhimov and Bekbaev, Theorem 3.3 in characteristic \\(2\\) and Theorem 3.4 in characteristic \\(3\\).\n\nOver a field \\(F\\) of the indicated characteristic, a listed pair is valid if both products are nonzero and satisfy the dendriform identities. A list is exhaustive if every two-dimensional dendriform algebra over \\(F\\) with both products nonzero is isomorphic to a listed pair at an allowed parameter value.\n\nDoes either printed list give valid and exhaustive representatives over even one field of its indicated characteristic?",
+      "title": "Is either of the printed two-dimensional dendriform classifications correct? (Rikhsiboev, Problem 7.3)"
+    },
+    "zh": {
+      "contribution": "冻结命题询问相应特征下是否存在一个域，使印刷表的每项实例均有效并覆盖所有合格同构类。固定版本的 TrureTuring 声明排除了特征 2 的完备性和特征 3 的有效性，由此否证冻结命题。",
+      "credit": "Ikrom M. Rikhsiboev 在 2026 年的综述中提出问题 7.3。I. S. Rakhimov 和 U. Bekbaev 于 2025 年发表两张表。上述两个必要条件的形式化否证归于引用的 TrureTuring 贡献者。",
+      "motivation": "综述的注 5.2 记录了复数域相关分类文献中的遗漏、乘法式误印、同构类重复及无效条目。问题 7.3 要求核查特征 2 与特征 3 的印刷分类表。",
+      "statement": "Rikhsiboev 要求核查 Rakhimov 与 Bekbaev 印刷的二维树状代数分类表，即特征 \\(2\\) 时的定理 3.3 和特征 \\(3\\) 时的定理 3.4。\n\n在相应特征的域 \\(F\\) 上，若一项所列的两个乘法均非零且满足树状代数恒等式，则该项有效。若 \\(F\\) 上每个两个乘法均非零的二维树状代数，都同构于表中某个取允许参数值的条目，则该表完备。\n\n在各自所指定特征的域中，是否至少存在一个域，使相应的印刷表有效且完备？",
+      "title": "印刷的二维树状代数分类表中是否有一张正确？（Rikhsiboev，问题 7.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134455-3ACF-RikhsiboevProblem73DendriformClassification",
+  "review_scope": {
+    "boundary_cases": "Each field is allowed to be finite. Only the constructors with explicit nonzero guards exclude zero. The binary-parameter entries D10 in characteristic 2 and D5 in characteristic 3 admit both zero and one. Algebras with a zero product are outside the published lists under review.",
+    "correspondence": {
+      "conclusion": "Either branch requires a field on which every allowed table entry is a dendriform pair with two nonzero products and every eligible pair is isomorphic to an allowed entry.",
+      "correspondence": "There are two separate field existentials. Within either one, the target requires both a universal validity check and a universal coverage check with an existential matching label for each eligible algebra.",
+      "definitions": "The chosen basis identifies the underlying two-dimensional vector space with F². Two ordered bilinear maps satisfy the three identities in Definition 2.7, and an invertible linear map preserving both maps gives an isomorphism.",
+      "hypotheses": "The base field has characteristic 2 for Theorem 3.3 or characteristic 3 for Theorem 3.4. The classified algebras have two nonzero products, and the admissible parameters are precisely those carried by their table labels.",
+      "reviewer": "site-review-g0z92eZjZbRwrJf0kk5GZ4fYSrIC7mNinCYn3QPbpPY",
+      "scope": "The frozen proposition formalizes whether either printed table passes validity and coverage over even one field. The broader task suggested by Remark 5.2 also allows checking duplicate entries, parameter identifications and obtaining corrected classifications.",
+      "source_statement": "Rikhsiboev asks in Problem 7.3 on printed page 10 to check the two lists cited as [72], in light of Remark 5.2 on page 9."
+    },
+    "dependencies": "The survey directly fixes the question and identities. The archive records Definition 2.1 and Theorems 3.3–3.4 of [72], whose tables are available in the fixed Lean transcription. The target itself uses Mathlib bilinear maps, linear equivalences and characteristic. The disproof separately cites the fixed TrureTuring declaration.",
+    "domains": "Each branch uses a carrier F in Lean Type 0 carrying a field structure and the stated CharP assumption. All operations, input vectors, linear equivalences and table parameters in that branch are over that same field.",
+    "nonvacuity": "Fields of both characteristics exist, and each label type is inhabited. On either field the first row label at parameter one gives two nonzero maps supported on the first basis pair with image in the second basis line, where all iterated products vanish.",
+    "preparer": "site-publication-2bd8187e522027a4f50dab90da172957a3309274",
+    "reviewer": "site-review-g0z92eZjZbRwrJf0kk5GZ4fYSrIC7mNinCYn3QPbpPY",
+    "source_sha256": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3",
+    "target_digest": "95a0c3180772e21f4dd2ec0caf1643d1184b432797476b3b8ef073b01d66265d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ikrom M. Rikhsiboev"
+    ],
+    "locator": "arXiv:2611.19249v2, §7, Problem 7.3 (printed p. 10), referring to Remark 5.2 (p. 9) and to [72], Theorems 3.3 and 3.4 (journal printed pp. 916–918).",
+    "path": "README.md",
+    "prior_credit": "Rakhimov and Bekbaev published the two lists in Theorems 3.3 and 3.4. The TrureTuring contributors show that the characteristic-2 list misses an isomorphism class over every field of characteristic 2 and that the characteristic-3 list contains an invalid allowed entry over every field of characteristic 3.",
+    "revision": "2bd8187e522027a4f50dab90da172957a3309274",
+    "sha256": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3"
+  },
+  "source_digest": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3",
+  "sources": {
+    "README.md": {
+      "sha256": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.Basic\nimport Mathlib.Algebra.Module.Prod\nimport Mathlib.LinearAlgebra.BilinearMap\nimport Mathlib.Tactic.Ring\n\nuniverse u\n\nvariable {K : Type u} [Field K]\n\nabbrev DendriformTables.Plane (K : Type u) := K × K\nabbrev DendriformTables.Bilinear (K : Type u) [Field K] := DendriformTables.Plane K →ₗ[K] DendriformTables.Plane K →ₗ[K] DendriformTables.Plane K\nabbrev DendriformTables.Operations (K : Type u) [Field K] := DendriformTables.Bilinear K × DendriformTables.Bilinear K\nabbrev DendriformTables.Coefficients (K : Type u) := K × K × K × K\nabbrev DendriformTables.Table (K : Type u) :=\n  DendriformTables.Coefficients K × DendriformTables.Coefficients K × DendriformTables.Coefficients K × DendriformTables.Coefficients K\n\ndef DendriformTables.evalRow (row : DendriformTables.Coefficients K) (x y : DendriformTables.Plane K) : K :=\n  row.1 * (x.1 * y.1) + row.2.1 * (x.1 * y.2) +\n    row.2.2.1 * (x.2 * y.1) + row.2.2.2 * (x.2 * y.2)\n\ndef DendriformTables.fromRows (first second : DendriformTables.Coefficients K) : DendriformTables.Bilinear K :=\n  LinearMap.mk₂ K (fun x y => (DendriformTables.evalRow first x y, DendriformTables.evalRow second x y))\n    (by\n      intro x y z\n      apply Prod.ext\n      · change DendriformTables.evalRow first (x.1 + y.1, x.2 + y.2) z = DendriformTables.evalRow first x z + DendriformTables.evalRow first y z\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second (x.1 + y.1, x.2 + y.2) z = DendriformTables.evalRow second x z + DendriformTables.evalRow second y z\n        dsimp [DendriformTables.evalRow]\n        ring)\n    (by\n      intro c x y\n      apply Prod.ext\n      · change DendriformTables.evalRow first (c * x.1, c * x.2) y = c * DendriformTables.evalRow first x y\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second (c * x.1, c * x.2) y = c * DendriformTables.evalRow second x y\n        dsimp [DendriformTables.evalRow]\n        ring)\n    (by\n      intro x y z\n      apply Prod.ext\n      · change DendriformTables.evalRow first x (y.1 + z.1, y.2 + z.2) = DendriformTables.evalRow first x y + DendriformTables.evalRow first x z\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second x (y.1 + z.1, y.2 + z.2) = DendriformTables.evalRow second x y + DendriformTables.evalRow second x z\n        dsimp [DendriformTables.evalRow]\n        ring)\n    (by\n      intro c x y\n      apply Prod.ext\n      · change DendriformTables.evalRow first x (c * y.1, c * y.2) = c * DendriformTables.evalRow first x y\n        dsimp [DendriformTables.evalRow]\n        ring\n      · change DendriformTables.evalRow second x (c * y.1, c * y.2) = c * DendriformTables.evalRow second x y\n        dsimp [DendriformTables.evalRow]\n        ring)\n\ndef DendriformTables.operations (table : DendriformTables.Table K) : DendriformTables.Operations K :=\n  (DendriformTables.fromRows table.1 table.2.1, DendriformTables.fromRows table.2.2.1 table.2.2.2)\n\ndef DendriformTables.IsDendriform (p : DendriformTables.Operations K) : Prop :=\n  ∀ x y z : DendriformTables.Plane K,\n    p.1 (p.1 x y) z = p.1 x (p.1 y z) + p.1 x (p.2 y z) ∧\n    p.1 (p.2 x y) z = p.2 x (p.1 y z) ∧\n    p.2 (p.1 x y) z + p.2 (p.2 x y) z = p.2 x (p.2 y z)\n\ndef DendriformTables.Isomorphic (p q : DendriformTables.Operations K) : Prop :=\n  ∃ f : DendriformTables.Plane K ≃ₗ[K] DendriformTables.Plane K,\n    (∀ x y : DendriformTables.Plane K, f (p.1 x y) = q.1 (f x) (f y)) ∧\n    (∀ x y : DendriformTables.Plane K, f (p.2 x y) = q.2 (f x) (f y))\n\ninductive DendriformTables.LabelTwo (K : Type u) [Field K] where\n  | d1 (δ : K) (h : δ ≠ 0)\n  | d2 (γ : K) (h : γ ≠ 0)\n  | d3 | d4 | d5 | d6 | d7 | d8 | d9\n  | d10 (δ : K) (h : δ = 0 ∨ δ = 1)\n  | d11 | d12 | d13 | d14 | d15\n\n-- Rows of A followed by rows of B, in journal order, pp. 916–917.\ndef DendriformTables.tableTwo : DendriformTables.LabelTwo K → DendriformTables.Table K\n  | .d1 δ _ => ((0, 0, 0, 0), (1, 0, 0, 0), (0, 0, 0, 0), (δ, 0, 0, 0))\n  | .d2 γ _ => ((0, 0, 0, 1), (0, 0, 0, 0), (0, 0, 0, γ), (0, 0, 0, 0))\n  | .d3 => ((0, 0, 0, 0), (0, 1, 0, 0), (1, 0, 0, 0), (0, 1, 0, 0))\n  | .d4 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 0, 1, 0))\n  | .d5 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d6 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 1, 1, 0))\n  | .d7 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 0, 1, 0))\n  | .d8 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d9 => ((1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 0), (0, 0, 1, 1))\n  | .d10 δ _ => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, δ))\n  | .d11 => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 0, 0, 0))\n  | .d12 => ((0, 0, 0, 0), (0, 1, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0))\n  | .d13 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 1))\n  | .d14 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d15 => ((0, 0, 1, 0), (0, 0, 1, 0), (1, 0, 1, 0), (0, 1, 0, 1))\n\ninductive DendriformTables.LabelThree (K : Type u) [Field K] where\n  | d1 (δ : K) (h : δ ≠ 0)\n  | d2 | d3 | d4\n  | d5 (δ : K) (h : δ = 0 ∨ δ = 1)\n  | d6 | d7 | d8 | d9 | d10 | d11 | d12 | d13 | d14 | d15\n\n-- Rows of A followed by rows of B, in journal order, pp. 917–918.\ndef DendriformTables.tableThree : DendriformTables.LabelThree K → DendriformTables.Table K\n  | .d1 δ _ => ((0, 0, 0, 0), (1, 0, 0, 0), (0, 0, 0, 0), (δ, 0, 0, 0))\n  | .d2 => ((0, 0, 0, 0), (0, 1, 0, 0), (2, 0, 0, 0), (0, 2, 0, 0))\n  | .d3 => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 1))\n  | .d4 => ((0, 0, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (0, 0, 0, 0))\n  | .d5 δ _ => ((0, 0, 0, 0), (0, 2, 1, 0), (1, 0, 0, 0), (0, 1, 0, δ))\n  | .d6 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 1))\n  | .d7 => ((1, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 1, 0, 0))\n  | .d8 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 0, 1, 0))\n  | .d9 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 2, 0, 1))\n  | .d10 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 2, 1, 0))\n  | .d11 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (0, 0, 1, 1))\n  | .d12 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (1, 0, 1, 0))\n  | .d13 => ((2, 0, 0, 0), (0, 0, 2, 0), (0, 0, 0, 0), (1, 2, 0, 0))\n  | .d14 => ((0, 0, 1, 0), (0, 0, 1, 0), (1, 0, 2, 0), (0, 1, 0, 2))\n  | .d15 => ((2, 0, 1, 1), (1, 1, 2, 0), (2, 2, 1, 1), (2, 2, 1, 1))\n\n/-- All allowed entries are dendriform pairs with both products nonzero,\nand every such pair is isomorphic to an allowed entry. -/\ndef DendriformTables.Classifies {Label : Type u} (table : Label → DendriformTables.Table K) : Prop :=\n  (∀ i : Label,\n    let q := DendriformTables.operations (table i)\n    DendriformTables.IsDendriform q ∧ q.1 ≠ 0 ∧ q.2 ≠ 0) ∧\n  (∀ p : DendriformTables.Operations K, DendriformTables.IsDendriform p → p.1 ≠ 0 → p.2 ≠ 0 →\n    ∃ i : Label, DendriformTables.Isomorphic p (DendriformTables.operations (table i)))\n\n/-- Rikhsiboev, Problem 7.3. Does either printed list give valid and exhaustive\nrepresentatives over even one field of its indicated characteristic? -/\ndef wishpool_target_prop : Prop :=\n  (∃ (F : Type) (field : Field F), letI := field; CharP F 2 ∧\n    DendriformTables.Classifies (DendriformTables.tableTwo (K := F))) ∨\n  (∃ (F : Type) (field : Field F), letI := field; CharP F 3 ∧\n    DendriformTables.Classifies (DendriformTables.tableThree (K := F)))\n",
+    "state": "preparing",
+    "target_digest": "95a0c3180772e21f4dd2ec0caf1643d1184b432797476b3b8ef073b01d66265d"
+  },
+  "target_id": "proposition"
+}
