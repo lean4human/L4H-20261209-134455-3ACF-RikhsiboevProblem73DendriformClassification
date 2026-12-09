@@ -24,6 +24,30 @@
           "value": "条目有效和同构类覆盖是检验分类表的两个必要条件。综述订正复数域上的分类后，此题把这两项检验用于特征 2 与特征 3 的分类表。"
         }
       },
+      "review": {
+        "boundary_cases": "Each field is allowed to be finite. Only the constructors with explicit nonzero guards exclude zero. The binary-parameter entries D10 in characteristic 2 and D5 in characteristic 3 admit both zero and one. Algebras with a zero product are outside the published lists under review.",
+        "correspondence": {
+          "conclusion": "Either branch requires a field on which every allowed table entry is a dendriform pair with two nonzero products and every eligible pair is isomorphic to an allowed entry.",
+          "correspondence": "There are two separate field existentials. Within either one, the target requires both a universal validity check and a universal coverage check with an existential matching label for each eligible algebra.",
+          "definitions": "The chosen basis identifies the underlying two-dimensional vector space with F². Two ordered bilinear maps satisfy the three identities in Definition 2.7, and an invertible linear map preserving both maps gives an isomorphism.",
+          "hypotheses": "The base field has characteristic 2 for Theorem 3.3 or characteristic 3 for Theorem 3.4. The classified algebras have two nonzero products, and the admissible parameters are precisely those carried by their table labels.",
+          "reviewer": "site-review-g0z92eZjZbRwrJf0kk5GZ4fYSrIC7mNinCYn3QPbpPY",
+          "scope": "The frozen proposition formalizes whether either printed table passes validity and coverage over even one field. The broader task suggested by Remark 5.2 also allows checking duplicate entries, parameter identifications and obtaining corrected classifications.",
+          "source_statement": "Rikhsiboev asks in Problem 7.3 on printed page 10 to check the two lists cited as [72], in light of Remark 5.2 on page 9."
+        },
+        "dependencies": "The survey directly fixes the question and identities. The archive records Definition 2.1 and Theorems 3.3–3.4 of [72], whose tables are available in the fixed Lean transcription. The target itself uses Mathlib bilinear maps, linear equivalences and characteristic. The disproof separately cites the fixed TrureTuring declaration.",
+        "domains": "Each branch uses a carrier F in Lean Type 0 carrying a field structure and the stated CharP assumption. All operations, input vectors, linear equivalences and table parameters in that branch are over that same field.",
+        "evidence": {
+          "audit_sha256": "0dff4c596be634454bde8c5e504aca51e9c7fdbc36f177f763cdbf23f38c5989",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e67516065b76edbac903f5a0df96deb39dfec518af782a3314c9efb2d44b416c"
+        },
+        "nonvacuity": "Fields of both characteristics exist, and each label type is inhabited. On either field the first row label at parameter one gives two nonzero maps supported on the first basis pair with image in the second basis line, where all iterated products vanish.",
+        "preparer": "site-publication-2bd8187e522027a4f50dab90da172957a3309274",
+        "reviewer": "site-review-g0z92eZjZbRwrJf0kk5GZ4fYSrIC7mNinCYn3QPbpPY",
+        "source_sha256": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3",
+        "target_digest": "95a0c3180772e21f4dd2ec0caf1643d1184b432797476b3b8ef073b01d66265d"
+      },
       "source": {
         "authors": [
           "Ikrom M. Rikhsiboev"
@@ -34,7 +58,7 @@
         "revision": "2bd8187e522027a4f50dab90da172957a3309274",
         "sha256": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "95a0c3180772e21f4dd2ec0caf1643d1184b432797476b3b8ef073b01d66265d"
     }
   }
