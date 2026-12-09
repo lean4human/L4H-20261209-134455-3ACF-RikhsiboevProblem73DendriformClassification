@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134455-3ACF-RikhsiboevProblem73DendriformClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Rikhsiboev asks for a check of the printed lists of two-dimensional dendriform algebras in Rakhimov and Bekbaev, Theorem 3.3 in characteristic \\(2\\) and Theorem 3.4 in characteristic \\(3\\).\n\nOver a field \\(F\\) of the indicated characteristic, a listed pair is valid if both products are nonzero and satisfy the dendriform identities. A list is exhaustive if every two-dimensional dendriform algebra over \\(F\\) with both products nonzero is isomorphic to a listed pair at an allowed parameter value.\n\nDoes either printed list give valid and exhaustive representatives over even one field of its indicated characteristic?",
+          "title": "Is either of the printed two-dimensional dendriform classifications correct? (Rikhsiboev, Problem 7.3)",
+          "value": "Validity of the entries and coverage of the isomorphism classes are two necessary checks on a published classification. The question applies both checks to the small-characteristic lists after the survey corrected the complex case."
+        },
+        "zh": {
+          "statement": "Rikhsiboev 要求核查 Rakhimov 与 Bekbaev 印刷的二维树状代数分类表，即特征 \\(2\\) 时的定理 3.3 和特征 \\(3\\) 时的定理 3.4。\n\n在相应特征的域 \\(F\\) 上，若一项所列的两个乘法均非零且满足树状代数恒等式，则该项有效。若 \\(F\\) 上每个两个乘法均非零的二维树状代数，都同构于表中某个取允许参数值的条目，则该表完备。\n\n在各自所指定特征的域中，是否至少存在一个域，使相应的印刷表有效且完备？",
+          "title": "印刷的二维树状代数分类表中是否有一张正确？（Rikhsiboev，问题 7.3）",
+          "value": "条目有效和同构类覆盖是检验分类表的两个必要条件。综述订正复数域上的分类后，此题把这两项检验用于特征 2 与特征 3 的分类表。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ikrom M. Rikhsiboev"
+        ],
+        "locator": "arXiv:2611.19249v2, §7, Problem 7.3 (printed p. 10), referring to Remark 5.2 (p. 9) and to [72], Theorems 3.3 and 3.4 (journal printed pp. 916–918).",
+        "path": "README.md",
+        "prior_credit": "Rakhimov and Bekbaev published the two lists in Theorems 3.3 and 3.4. The TrureTuring contributors show that the characteristic-2 list misses an isomorphism class over every field of characteristic 2 and that the characteristic-3 list contains an invalid allowed entry over every field of characteristic 3.",
+        "revision": "2bd8187e522027a4f50dab90da172957a3309274",
+        "sha256": "ee44961c582ea10b0a1e9e9801c9c07874ae656bfa3fe8ba2644b198bb9666c3"
+      },
+      "state": "preparing",
+      "target_digest": "95a0c3180772e21f4dd2ec0caf1643d1184b432797476b3b8ef073b01d66265d"
+    }
+  }
 }
